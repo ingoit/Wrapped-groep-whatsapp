@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Groepsapp Wrapped</title>
+  <meta name="description" content="Jullie groepsapp als jaaroverzicht, plus een quiz voor op de borrel.">
+  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#0d0b1f">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <span class="logo">Groepsapp Wrapped</span>
+      <h1>Jullie groepschat, <em>als jaaroverzicht.</em></h1>
+      <p class="lead">Upload de export van jullie WhatsApp-groep en krijg een swipebare terugblik: wie praat het meest, wie ghost er, wie zit er om 3 uur ’s nachts nog te typen. Daarna speel je op de borrel <b>Wie zei het?</b> met echte berichten.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Exporteer de chat <small>(zonder media)</small></h2>
+      <div class="steps">
+        <div class="step"><b>iPhone</b>
+          <ol>
+            <li>Open de groep, tik bovenaan op de groepsnaam</li>
+            <li>Kies <i>Chat exporteren</i> en dan <i>Zonder media</i></li>
+            <li>Bewaar het zipbestand in Bestanden</li>
+          </ol>
+        </div>
+        <div class="step"><b>Android</b>
+          <ol>
+            <li>Open de groep, tik op ⋮ rechtsboven</li>
+            <li>Kies <i>Meer</i> › <i>Chat exporteren</i></li>
+            <li>Kies <i>Zonder media</i> en bewaar het bestand</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Upload</h2>
+      <form id="form" novalidate>
+        <label class="drop" id="drop">
+          <input type="file" id="file" name="chat" accept=".txt,.zip,text/plain,application/zip" required>
+          <strong id="drop-title">Kies je exportbestand</strong>
+          <span id="drop-sub">of sleep het hierheen (.txt of .zip)</span>
+        </label>
+
+        <div class="row2">
+          <label>Groepsnaam <small>(optioneel, anders uit de bestandsnaam)</small>
+            <input type="text" id="title" name="title" maxlength="60" placeholder="Vrienden van de club">
+          </label>
+          <label>Alleen dit jaar <small>(optioneel, leeg = alle berichten)</small>
+            <input type="number" id="year" name="year" min="2009" max="2100" inputmode="numeric" placeholder="2026">
+          </label>
+        </div>
+
+        <label id="pw-wrap" hidden>Wachtwoord
+          <input type="password" id="password" name="password" autocomplete="current-password">
+        </label>
+
+        <div class="error" id="error" role="alert" hidden></div>
+
+        <button class="btn" id="submit" type="submit">
+          <span class="spinner" id="spin" hidden></span>
+          <span id="submit-label">Maak onze Wrapped</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="card privacy">
+      <h2>Wat gebeurt er met de chat?</h2>
+      <ul>
+        <li>Het bestand wordt op <b>deze server</b> verwerkt en daarna weggegooid. De volledige chat wordt niet bewaard.</li>
+        <li>Bewaard blijven alleen de <b>cijfers</b> en een selectie <b>korte berichten</b> (max. 60 per persoon, zonder links of nummers) voor de quiz.</li>
+        <li>Een eventueel taalmodel krijgt <b>alleen cijfers en namen</b> te zien, nooit de inhoud van berichten.</li>
+        <li>Alles wordt <b id="days">na een tijdje</b> automatisch verwijderd, en jij kunt het zelf meteen wissen.</li>
+        <li>Vraag even of iedereen in de groep het leuk vindt dat de chat erin gaat.</li>
+      </ul>
+    </section>
+
+    <p class="foot">Jullie berichten, jullie server. Niets gaat naar een externe dienst.</p>
+  </main>
+  <script type="module" src="/upload.js"></script>
+</body>
+</html>

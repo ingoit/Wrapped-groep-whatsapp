@@ -1,0 +1,32 @@
+{
+  "name": "groepsapp-wrapped",
+  "version": "1.0.0",
+  "description": "Jullie groepsapp als jaaroverzicht, plus de quiz \"Wie zei het?\"",
+  "main": "src/server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "demo": "node test/make-chat.js android > demo-chat.txt"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "express": "^5.3.0",
+    "fflate": "^0.8.3",
+    "multer": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

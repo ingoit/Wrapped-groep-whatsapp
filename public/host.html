@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wie zei het? · Host</title>
+  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#0d0b1f">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/game.css">
+</head>
+<body>
+  <div class="host">
+    <header class="host-top">
+      <span class="logo">Wie zei het?</span>
+      <span class="count" id="topcount"></span>
+    </header>
+    <main class="stage" id="stage" aria-live="polite"></main>
+  </div>
+  <button class="btn ghost small skip" id="skip" type="button" hidden>Sla dit bericht over</button>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/host.js"></script>
+</body>
+</html>
