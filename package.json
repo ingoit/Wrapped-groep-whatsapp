@@ -1,7 +1,7 @@
 {
-  "name": "groepsapp-wrapped",
+  "name": "wrapapp",
   "version": "1.0.0",
-  "description": "Jullie groepsapp als jaaroverzicht, plus de quiz \"Wie zei het?\"",
+  "description": "Jullie WhatsApp-groep als terugblik, plus de quiz \"Wie zei het?\"",
   "main": "src/server.js",
   "directories": {
     "test": "test"

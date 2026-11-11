@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Berekent alle Wrapped-statistieken uit geparseerde berichten.
+ * Berekent alle statistieken uit geparseerde berichten.
  * Tijden zijn "wandklok" (zie parser.js): lees ze met getUTC*.
  */
 

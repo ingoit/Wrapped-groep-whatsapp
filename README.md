@@ -1,8 +1,8 @@
-# Groepsapp Wrapped
+# WrapApp
 
-Jullie WhatsApp-groep als Spotify Wrapped, plus een quiz voor op de borrel.
+Jullie WhatsApp-groep als swipebare jaarterugblik, plus een quiz voor op de borrel.
 
-1. **Wrapped** – upload de chat-export en krijg een swipebare jaarstory: wie praat het meest, nachtbraker, ghoster, drukste dag, langste stilte, favoriete emoji's, kenmerkende woorden, prijzen en een roast per persoon.
+1. **Terugblik** – upload de chat-export en krijg een swipebare jaarstory: wie praat het meest, nachtbraker, ghoster, drukste dag, langste stilte, favoriete emoji's, kenmerkende woorden, prijzen en een roast per persoon.
 2. **Wie zei het?** – een Kahoot-achtig spel. Op de tv verschijnt een echt bericht uit de groep, iedereen raadt op de eigen telefoon wie het stuurde. Snel antwoorden geeft meer punten.
 
 De chat verlaat je server nooit. Er is geen externe dienst nodig.
@@ -22,7 +22,7 @@ Vereist Node.js 20 of nieuwer. `better-sqlite3` levert voorgebouwde binaries voo
 
 1. Exporteer de groepschat **zonder media** (iPhone: groepsnaam › *Chat exporteren*, Android: ⋮ › *Meer* › *Chat exporteren*). iOS levert een `.zip`, Android een `.txt`. Beide worden ondersteund.
 2. Upload het bestand op de startpagina. Optioneel: groepsnaam en één specifiek jaar.
-3. Je krijgt een Wrapped-link die je kunt delen. Onderaan staat de knop **Speel “Wie zei het?”**.
+3. Je krijgt een link naar de terugblik die je kunt delen. Onderaan staat de knop **Speel “Wie zei het?”**.
 4. Open het hostscherm op de tv of laptop, kies het aantal vragen en seconden. Spelers scannen de QR-code of gaan naar `/play` en voeren de code in.
 
 Tijdens het spel: **spatie** start het spel en gaat naar de volgende vraag. Is een bericht te pittig voor deze groep, dan vervangt **Sla dit bericht over** het meteen door een ander. Punten van die ronde vervallen.
@@ -52,16 +52,16 @@ Voorbeeld voor een kleine LXC (Debian/Ubuntu) met een Cloudflare Tunnel ervoor:
 ```bash
 # in de container
 apt install -y nodejs npm            # of via NodeSource voor een nieuwere versie
-useradd -r -m -d /opt/groepsapp-wrapped wrapped
-# kopieer het project naar /opt/groepsapp-wrapped, dan:
-cd /opt/groepsapp-wrapped && sudo -u wrapped npm ci --omit=dev
-cp deploy/groepsapp-wrapped.service /etc/systemd/system/
-systemctl daemon-reload && systemctl enable --now groepsapp-wrapped
+useradd -r -m -d /opt/wrapapp wrapapp
+# kopieer het project naar /opt/wrapapp, dan:
+cd /opt/wrapapp && sudo -u wrapapp npm ci --omit=dev
+cp deploy/wrapapp.service /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now wrapapp
 ```
 
 Pas in de unit-file `UPLOAD_PASSWORD` en eventueel `LLM_URL` aan. Wijs de tunnel naar `http://localhost:3000`. WebSockets (nodig voor de quiz) werken door Cloudflare Tunnel heen zonder extra instellingen.
 
-**Toegang beperken:** het eenvoudigst is `UPLOAD_PASSWORD`. Wil je strenger, zet dan Cloudflare Access alleen op `/` en `/api/upload`. Laat `/play`, `/w/*`, `/host/*` en `/socket.io/` vrij, anders moeten je vrienden eerst inloggen voordat ze kunnen meespelen. De Wrapped-links zijn willekeurige codes (72 bits) en niet te raden, maar iedereen met de link kan de Wrapped zien.
+**Toegang beperken:** het eenvoudigst is `UPLOAD_PASSWORD`. Wil je strenger, zet dan Cloudflare Access alleen op `/` en `/api/upload`. Laat `/play`, `/w/*`, `/host/*` en `/socket.io/` vrij, anders moeten je vrienden eerst inloggen voordat ze kunnen meespelen. De links naar de terugblik zijn willekeurige codes (72 bits) en niet te raden, maar iedereen met de link kan de terugblik zien.
 
 ## Privacy
 
@@ -80,7 +80,7 @@ src/stats.js     berichten → statistieken (tellingen, tijden, emoji, woorden, 
 src/awards.js    prijzen + roasts (sjablonen of lokaal LLM)
 src/game.js      "Wie zei het?" via Socket.io (rondes, scores, herverbinden)
 src/server.js    Express, SQLite, upload, API, QR-codes
-public/          upload-pagina, Wrapped-story, host- en spelerscherm (geen buildstap)
+public/          upload-pagina, terugblik-story, host- en spelerscherm (geen buildstap)
 test/            node:test, inclusief een volledig quizspel met meerdere spelers
 ```
 
@@ -89,6 +89,6 @@ Tests draaien met `npm test`.
 ## Goed om te weten
 
 - Datums worden gelezen als dag-maand-jaar, tenzij de export het tegendeel bewijst (bijv. 12/25/25).
-- De Wrapped toont maximaal 12 personen met elk minstens 5 berichten. Anderen tellen mee in de totalen.
+- De terugblik toont maximaal 12 personen met elk minstens 5 berichten. Anderen tellen mee in de totalen.
 - Reactietijd is de mediane tijd tot iemands antwoord binnen een lopend gesprek (minder dan 6 uur stilte), en telt pas mee vanaf 10 reacties.
 - De pagina's gebruiken een strikte Content-Security-Policy: geen inline scripts of stijlen. Houd dat zo als je ze aanpast.

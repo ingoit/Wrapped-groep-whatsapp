@@ -48,7 +48,7 @@ function buildSlides(data) {
   const y1 = new Date(stats.period.to).getUTCFullYear();
   const period = y0 === y1 ? String(y1) : `${fmtMonth(stats.period.from)} t/m ${fmtMonth(stats.period.to)}`;
   out.push(slide('t-pink', { center: true, hint: 'Swipe omhoog ↑' },
-    kicker('Groepsapp Wrapped'),
+    kicker('WrapApp'),
     h('h1', { class: 'big mid', text: title }),
     h('p', { class: 'sub', text: `Jullie ${period} in berichten.` })));
 
@@ -206,7 +206,7 @@ function finale(data) {
   let token = null;
   try { token = localStorage.getItem(`wrapped-token-${id}`); } catch { /* privémodus */ }
 
-  const shareBtn = h('button', { class: 'btn ghost', type: 'button', text: 'Deel deze Wrapped' });
+  const shareBtn = h('button', { class: 'btn ghost', type: 'button', text: 'Deel deze terugblik' });
   shareBtn.addEventListener('click', async () => {
     try {
       if (navigator.share) return await navigator.share({ title: data.title, url: location.href });
@@ -216,8 +216,8 @@ function finale(data) {
   });
 
   const del = token
-    ? h('button', { class: 'btn danger', type: 'button', text: 'Verwijder deze Wrapped nu', onclick: async () => {
-        if (!confirm('Alles van deze Wrapped definitief verwijderen, inclusief de quiz?')) return;
+    ? h('button', { class: 'btn danger', type: 'button', text: 'Verwijder deze terugblik nu', onclick: async () => {
+        if (!confirm('Alles van deze terugblik definitief verwijderen, inclusief de quiz?')) return;
         const res = await fetch(`/api/wrapped/${id}`, { method: 'DELETE', headers: { 'x-delete-token': token } });
         if (res.ok) {
           try { localStorage.removeItem(`wrapped-token-${id}`); } catch { /* */ }
@@ -229,7 +229,7 @@ function finale(data) {
   return slide('t-night', { center: true },
     kicker('Dat was het'),
     h('h2', { class: 'big small', text: 'Tijd voor de borrel.' }),
-    h('p', { class: 'sub', text: data.quizReady ? 'Weet je nog wie wat zei? Zet de tv aan, pak je telefoon en speel Wie zei het? met echte berichten uit de groep.' : 'Voor de quiz zijn te weinig geschikte berichten gevonden, maar de Wrapped is er.' }),
+    h('p', { class: 'sub', text: data.quizReady ? 'Weet je nog wie wat zei? Zet de tv aan, pak je telefoon en speel Wie zei het? met echte berichten uit de groep.' : 'Voor de quiz zijn te weinig geschikte berichten gevonden, maar de terugblik is er.' }),
     h('div', { class: 'actions' },
       data.quizReady ? h('a', { class: 'btn', href: `/host/${id}`, text: 'Speel “Wie zei het?”' }) : null,
       shareBtn,
@@ -253,7 +253,7 @@ function countUp(el) {
 }
 
 function start(data) {
-  document.title = `${data.title} · Wrapped`;
+  document.title = `${data.title} · WrapApp`;
   const slides = buildSlides(data);
   story.replaceChildren(...slides);
   loading.hidden = true;
@@ -295,5 +295,5 @@ getJSON(`/api/wrapped/${encodeURIComponent(id)}`)
   .then(start)
   .catch((err) => {
     loading.classList.add('err');
-    loading.replaceChildren(h('div', {}, h('p', { text: err.message }), h('a', { href: '/', style: { color: '#c6ff3d' }, text: 'Maak een nieuwe Wrapped' })));
+    loading.replaceChildren(h('div', {}, h('p', { text: err.message }), h('a', { href: '/', style: { color: '#c6ff3d' }, text: 'Maak een nieuwe terugblik' })));
   });

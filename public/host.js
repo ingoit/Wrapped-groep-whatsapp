@@ -149,7 +149,7 @@ function renderDone(rows) {
   show(
     h('div', { class: 'podium' }, pod(1, 'p2'), pod(0, 'p1'), pod(2, 'p3')),
     rows.length > 3 ? leaderboard(rows.slice(3, 8).map((r) => ({ ...r, delta: 0 }))) : null,
-    h('div', { class: 'final-actions' }, again, h('a', { class: 'btn ghost', href: `/w/${wid}`, text: 'Terug naar de Wrapped' })));
+    h('div', { class: 'final-actions' }, again, h('a', { class: 'btn ghost', href: `/w/${wid}`, text: 'Terug naar de terugblik' })));
 }
 
 /* ---------- toestand herstellen (pagina vernieuwd of verbinding verbroken) ---------- */
@@ -200,8 +200,8 @@ getJSON(`/api/wrapped/${encodeURIComponent(wid)}`)
   .then((data) => {
     title = data.title;
     document.title = `Wie zei het? · ${data.title}`;
-    if (!data.quizReady) return show(h('div', { class: 'setup' }, h('h1', { text: 'Geen quiz' }), h('p', { text: 'Er zijn te weinig geschikte berichten gevonden om een quiz te maken.' }), h('a', { class: 'btn', href: `/w/${wid}`, text: 'Terug naar de Wrapped' })));
+    if (!data.quizReady) return show(h('div', { class: 'setup' }, h('h1', { text: 'Geen quiz' }), h('p', { text: 'Er zijn te weinig geschikte berichten gevonden om een quiz te maken.' }), h('a', { class: 'btn', href: `/w/${wid}`, text: 'Terug naar de terugblik' })));
     game = load();
     if (game) reconnect(); else renderSetup();
   })
-  .catch((err) => show(h('div', { class: 'setup' }, h('h1', { text: 'Oeps' }), h('p', { text: err.message }), h('a', { class: 'btn', href: '/', text: 'Maak een nieuwe Wrapped' }))));
+  .catch((err) => show(h('div', { class: 'setup' }, h('h1', { text: 'Oeps' }), h('p', { text: err.message }), h('a', { class: 'btn', href: '/', text: 'Maak een nieuwe terugblik' }))));

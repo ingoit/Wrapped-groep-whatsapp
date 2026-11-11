@@ -190,7 +190,7 @@ function attachGame(io, { loadQuiz }) {
 
     socket.on('host:create', safe((data, ack) => {
       const quiz = loadQuiz(String(data?.wid || ''));
-      if (!quiz) return ack?.({ ok: false, error: 'Deze Wrapped bestaat niet meer.' });
+      if (!quiz) return ack?.({ ok: false, error: 'Deze terugblik bestaat niet meer.' });
       const wanted = Math.min(30, Math.max(3, Number(data?.rounds) || 12));
       const secs = Math.min(40, Math.max(8, Number(data?.seconds) || 20));
       const { rounds, spares } = buildRounds(quiz.quotes, quiz.members, wanted);

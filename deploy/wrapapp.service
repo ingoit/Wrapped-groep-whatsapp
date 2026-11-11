@@ -1,18 +1,18 @@
 [Unit]
-Description=Groepsapp Wrapped
+Description=WrapApp
 After=network.target
 
 [Service]
 Type=simple
-User=wrapped
-WorkingDirectory=/opt/groepsapp-wrapped
+User=wrapapp
+WorkingDirectory=/opt/wrapapp
 ExecStart=/usr/bin/node src/server.js
 Restart=on-failure
 RestartSec=3
 
 Environment=NODE_ENV=production
 Environment=PORT=3000
-Environment=DATA_DIR=/opt/groepsapp-wrapped/data
+Environment=DATA_DIR=/opt/wrapapp/data
 Environment=UPLOAD_PASSWORD=verander-mij
 Environment=RETENTION_DAYS=60
 # Optioneel: roasts via een lokaal taalmodel (Ollama of andere OpenAI-compatibele API)
@@ -24,7 +24,7 @@ NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
 PrivateTmp=true
-ReadWritePaths=/opt/groepsapp-wrapped/data
+ReadWritePaths=/opt/wrapapp/data
 
 [Install]
 WantedBy=multi-user.target

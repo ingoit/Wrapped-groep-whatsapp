@@ -172,7 +172,7 @@ function createApp(config) {
       }
       const members = stats.authors.filter((a) => !a.minor).map((a) => a.name);
       if (stats.total < 50 || members.length < 2) {
-        throw new UserError(`Te weinig berichten voor een Wrapped (minstens 50 berichten van 2 personen met elk ${MIN_ACTIVE}+ berichten).`);
+        throw new UserError(`Te weinig berichten voor een terugblik (minstens 50 berichten van 2 personen met elk ${MIN_ACTIVE}+ berichten).`);
       }
 
       const scoped = year ? parsed.messages.filter((m) => new Date(m.t).getUTCFullYear() === year) : parsed.messages;
@@ -194,7 +194,7 @@ function createApp(config) {
 
   app.get('/api/wrapped/:id', (req, res) => {
     const row = ID_RE.test(req.params.id) ? byId.get(req.params.id) : null;
-    if (!row) return res.status(404).json({ error: 'Deze Wrapped bestaat niet (meer).' });
+    if (!row) return res.status(404).json({ error: 'Deze terugblik bestaat niet (meer).' });
     const members = JSON.parse(row.members);
     const quotes = JSON.parse(row.quotes);
     res.json({
@@ -260,7 +260,7 @@ if (require.main === module) {
   const config = loadConfig();
   const { server } = createApp(config);
   server.listen(config.port, () => {
-    console.log(`Groepsapp Wrapped draait op http://localhost:${config.port}`);
+    console.log(`WrapApp draait op http://localhost:${config.port}`);
     console.log(`  LLM-roasts: ${config.llm.url ? config.llm.url + ' (' + config.llm.model + ')' : 'uit (sjablonen)'}`);
     console.log(`  Upload-wachtwoord: ${config.uploadPassword ? 'aan' : 'uit'} · bewaartijd: ${config.retentionDays} dagen`);
   });

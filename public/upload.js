@@ -55,6 +55,6 @@ form.addEventListener('submit', async (e) => {
     showError(err.message);
     btn.disabled = false;
     $('spin').hidden = true;
-    $('submit-label').textContent = 'Maak onze Wrapped';
+    $('submit-label').textContent = 'Maak onze terugblik';
   }
 });
